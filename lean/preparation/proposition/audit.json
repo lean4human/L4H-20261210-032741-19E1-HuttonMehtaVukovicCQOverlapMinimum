@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The finite sum handles n = 0 at the definition level, while the theorem hypotheses k ≤ n and 2 ≤ k restrict all asserted instances to a nonempty admissible input regime.",
+      "clause": "channel-output",
+      "conclusion": "Substitution of channelOutput into averageOutputOverlap yields Tr(τᵣτₛ) for every off-diagonal ordered pair, with the real part equal to the real trace of products of density matrices.",
+      "definitions": "The source output is Σᵢ |⟨i|uᵣ⟩|²σᵢ. Lean uses Complex.normSq (u i), which is |uᵣ,i|², casts it to ℂ, and scales σ i before summing.",
+      "dependencies": "The correspondence uses only the frozen channelOutput and averageOutputOverlap definitions, together with the density-matrix assumption used to identify the trace real part.",
+      "hypotheses": "The channel clause relies on the state family and complex input coefficient domains supplied by the surrounding proposition. No extra channel restriction is introduced in the target.",
+      "nonvacuity": "The channel expression is defined for every coefficient function and every finite state family, and admissible orthonormal families exist whenever 2 ≤ k ≤ n.",
+      "quantifiers": "The source uses each input index r and sums over every computational index i and j for every ordered pair r ≠ s. Lean channelOutput quantifies the finite index through the sum and is inserted for every u r.",
+      "scope_and_credit": "This clause is Definition 1.3 and Equation (2) material from Hutton, Mehta, and Vukovic. The later TrureTuring declaration supplies a proof of the resulting formal statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality branch r = s supplies unit norm and the unequal branch supplies orthogonality. The explicit k bound excludes the singular k = 0 and k = 1 normalizations.",
+      "clause": "orthogonal-inputs-and-states",
+      "conclusion": "The resulting u rows are unit vectors and pairwise orthogonal, so they represent the source pure inputs |u₁⟩ through |uₖ⟩ with the same quantifier scope.",
+      "definitions": "IsOrthonormalFamily states Σᵢ star(u r i) * u s i = if r = s then 1 else 0. IsDensity states positive semidefiniteness and trace one for every σ i.",
+      "dependencies": "The clause depends on the definitions IsDensity and IsOrthonormalFamily in the frozen Target.lean and on no unstated orthogonality convention.",
+      "hypotheses": "The formal hypotheses include the universal state condition, 2 ≤ k, k ≤ n, and IsOrthonormalFamily u. These are exactly the source state and orthogonality requirements after making the denominator condition explicit.",
+      "nonvacuity": "When k ≤ n, the first k computational basis vectors satisfy the Gram equation. Positive semidefinite trace-one matrices are also available in every positive matrix dimension.",
+      "quantifiers": "The paper ranges over any collection of k pairwise orthogonal pure states. Lean ranges over every u : Fin k → Fin n → ℂ and assumes its Gram entries equal the Kronecker delta for all r and s.",
+      "scope_and_credit": "This clause follows Conjecture 1.5 on the cited paper page. Its formal encoding is a faithful Lean representation, while the theorem credit remains with the pinned TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor 1/(k(k−1)) is shared by both sides. The iInf agrees with a minimum because the injective subtype is finite and inhabited under k ≤ n, and the diagonal summands are zero on both formulations.",
+      "clause": "ordered-distinct-overlap-bound",
+      "conclusion": "The Lean inequality minDistinctOverlap σ k ≤ averageOutputOverlap σ u is equivalent to the paper’s average output overlap being at least the distinct computational-basis minimum.",
+      "definitions": "minDistinctOverlap is the infimum of the normalized real trace sum over the injective subtype. averageOutputOverlap is the same normalization applied to channel outputs, with diagonal terms set to zero.",
+      "dependencies": "The fixed upstream proof uses the same ordered-pair score and normalization and proves the lower bound for all admissible n, d, k, state families, and orthonormal inputs.",
+      "hypotheses": "The state and orthonormal-family hypotheses are those recorded in the preceding clauses. The lower bound 2 ≤ k makes the factor k(k−1) positive and k ≤ n supplies the finite index choices.",
+      "nonvacuity": "An injective map exists by embedding Fin k into Fin n. A minimizing tuple exists in this finite subtype, so the computational-basis attainment sentence in the frozen statement is meaningful.",
+      "quantifiers": "Both source sums range over ordered pairs r ≠ s in [k], and the minimum ranges over ordered k-tuples of pairwise distinct indices. Lean uses nested Fin k sums and injective Fin k → Fin n maps.",
+      "scope_and_credit": "The inequality is the content of Conjecture 1.5. The source labels it a future-study conjecture, while the cited TrureTuring result is recorded as a later prior solution with its own fixed revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper’s printed k ≤ n is accompanied by the displayed k(k−1) denominator. The frozen assumptions state the necessary k ≥ 2 condition and ensure the distinct-index set is nonempty.",
+      "clause": "conjecture-scope-and-origin",
+      "conclusion": "The source asks for the displayed lower bound. The target preserves its direction, with the minimum on the left of the Lean relation and the output average on the right.",
+      "definitions": "The source’s matrix states and basis expansion are represented by the finite Matrix and Fin coefficient definitions. Fin indexing is a reindexing of the paper’s one-based notation and preserves injectivity and ordered tuples.",
+      "dependencies": "The source location is arXiv:2508.10664v1, Section 1, Conjecture 1.5. The fixed declaration at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 is the only proof dependency cited for the completed solution.",
+      "hypotheses": "No purity assumption is placed on σ i beyond density, matching arbitrary quantum states. Pure input states are represented by unit vectors in the orthonormal family, and the denominator condition is explicit.",
+      "nonvacuity": "The computational basis supplies admissible orthonormal inputs and injective tuples, so the formal universal implication has standard nonempty instances for every allowed k and n.",
+      "quantifiers": "The source says arbitrary quantum states and any collection with k ≤ n. The frozen target quantifies all natural n, d, k and then imposes 2 ≤ k and k ≤ n before quantifying every orthonormal family.",
+      "scope_and_credit": "The original conjecture and its 2025 authorship belong to Hutton, Mehta, and Vukovic. TrureTuring and the Lean4Human contributor receive later formalization and proof credit rather than proposal credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2da134b5ea485b8ea9a9e1e18a423eb34f84ca6a83f63cf609f4e3f166ab05ba",
+  "repository": "lean4human/L4H-20261210-032741-19E1-HuttonMehtaVukovicCQOverlapMinimum",
+  "reviewer_operation": "site-review-RfTgtjcvZ4m_BSGiXmXh-dsLCw2JlxzK56yYcgsc5I0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper text includes the channel definition and output overlap formula, the complete Conjecture 1.5 sentence with its arbitrary-state and orthogonal-input quantifiers, and every displayed term of the normalized ordered-pair inequality. The frozen bilingual statement and assumptions reproduce these clauses, while Target.lean defines each corresponding object and theorem hypothesis. The explicit lower bound on k follows the denominator condition documented in the fixed upstream evidence.",
+  "source_digest": "d298beafd5842fb05595a00f9367dcb4ae89f800c9adcbf66e10603f1b9c6b67",
+  "target_id": "proposition"
+}

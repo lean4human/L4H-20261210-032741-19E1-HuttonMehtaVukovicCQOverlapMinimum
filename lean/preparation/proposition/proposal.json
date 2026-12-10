@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The classical–quantum channel specified by the $\\sigma_i$ sends the pure input $u_r$ to\n\n$$\n\\tau_r = \\sum_{i=1}^{n} |u_{r,i}|^2\\,\\sigma_i.\n$$",
+      "id": "channel-output",
+      "lean_fragment": "∑ i, ((Complex.normSq (u i) : ℝ) : ℂ) • σ i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n,d,k$ be natural numbers with $2\\le k\\le n$. Take any density matrices $\\sigma_1,\\ldots,\\sigma_n\\in M_d(\\mathbb{C})$ and any orthonormal family $u_1,\\ldots,u_k\\in\\mathbb{C}^n$.",
+      "id": "orthogonal-inputs-and-states",
+      "lean_fragment": "∀ r s, ∑ i, star (u r i) * u s i = if r = s then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{I}_{n,k}$ be the set of ordered $k$-tuples of pairwise distinct indices in $[n]=\\{1,\\ldots,n\\}$. Is the following inequality always true?\n\n$$\n\\frac{1}{k(k-1)}\\sum_{r\\ne s}\\operatorname{Tr}(\\tau_r\\tau_s)\n\\;\\ge\\;\n\\min_{(i_1,\\ldots,i_k)\\in\\mathcal{I}_{n,k}}\n\\frac{1}{k(k-1)}\\sum_{r\\ne s}\\operatorname{Tr}(\\sigma_{i_r}\\sigma_{i_s}).\n$$\n\nEach sum over $r\\ne s$ runs over ordered pairs in $[k]$. The value on the right is attained by taking the computational basis vectors $u_r=e_{i_r}$ from a minimizing tuple.",
+      "id": "ordered-distinct-overlap-bound",
+      "lean_fragment": "HuttonMehtaVukovicCQOverlap.minDistinctOverlap σ k ≤\n            HuttonMehtaVukovicCQOverlap.averageOutputOverlap σ u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Kiera Hutton, Arthur Mehta, and Andrej Vukovic, Deciding Whether a C–Q Channel Preserves a Bit is QCMA-Complete, arXiv:2508.10664v1 (14 August 2025). DOI 10.48550/arXiv.2508.10664. §1, Conjecture 1.5, printed p. 3 and PDF p. 3.\n\n## Definitions and assumptions\n\nEach $\\sigma_i$ is positive semidefinite with $\\operatorname{Tr}(\\sigma_i)=1$. For all $r,s\\in[k]$, $\\sum_{i=1}^n\\overline{u_{r,i}}\\,u_{s,i}=\\delta_{rs}$. The normalization uses $2\\le k$, and $k\\le n$ ensures that $\\mathcal{I}_{n,k}$ is nonempty.",
+      "id": "conjecture-scope-and-origin",
+      "lean_fragment": "∀ (n d k : ℕ) (σ : Fin n → Matrix (Fin d) (Fin d) ℂ),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5f81a7e5f5f9706e0168b5d90cbd8a124a36c761",
+  "reading": {
+    "en": {
+      "contribution": "The English request renders the channel mixture, the ordered distinct-index set, the ordered off-diagonal pair average, and the lower-bound direction. The KaTeX record reports zero warnings for all 14 statement formulas and all 7 assumption formulas.",
+      "credit": "The source attributes Conjecture 1.5 to Kiera Hutton, Arthur Mehta, and Andrej Vukovic in arXiv:2508.10664v1, Section 1, printed page 3. TrureTuring is recorded only as a later formal proof source.",
+      "motivation": "The paper asks whether averaging Hilbert–Schmidt overlaps of outputs from any orthonormal family can be reduced to a finite choice of distinct computational basis inputs. The fixed statement preserves that optimization question for every admissible dimension and family size.",
+      "statement": "Let $n,d,k$ be natural numbers with $2\\le k\\le n$. Take any density matrices $\\sigma_1,\\ldots,\\sigma_n\\in M_d(\\mathbb{C})$ and any orthonormal family $u_1,\\ldots,u_k\\in\\mathbb{C}^n$. The classical–quantum channel specified by the $\\sigma_i$ sends the pure input $u_r$ to\n\n$$\n\\tau_r = \\sum_{i=1}^{n} |u_{r,i}|^2\\,\\sigma_i.\n$$\n\nLet $\\mathcal{I}_{n,k}$ be the set of ordered $k$-tuples of pairwise distinct indices in $[n]=\\{1,\\ldots,n\\}$. Is the following inequality always true?\n\n$$\n\\frac{1}{k(k-1)}\\sum_{r\\ne s}\\operatorname{Tr}(\\tau_r\\tau_s)\n\\;\\ge\\;\n\\min_{(i_1,\\ldots,i_k)\\in\\mathcal{I}_{n,k}}\n\\frac{1}{k(k-1)}\\sum_{r\\ne s}\\operatorname{Tr}(\\sigma_{i_r}\\sigma_{i_s}).\n$$\n\nEach sum over $r\\ne s$ runs over ordered pairs in $[k]$. The value on the right is attained by taking the computational basis vectors $u_r=e_{i_r}$ from a minimizing tuple.",
+      "title": "Hutton–Mehta–Vukovic Conjecture 1.5 on minimum output overlap for orthogonal C–Q inputs"
+    },
+    "zh": {
+      "contribution": "中文题面正确显示信道混合、两两不同下标的有序元组、有序非对角对平均以及下界方向。同版 KaTeX 记录中 statement 的 15 个公式和 assumptions 的 7 个公式均无警告。",
+      "credit": "原文第 1 节第 3 页的猜想 1.5 归属于 Kiera Hutton、Arthur Mehta 和 Andrej Vukovic，版本为 arXiv:2508.10664v1。TrureTuring 仅作为后续形式化证明来源登记。",
+      "motivation": "论文询问任意正交归一输入族的输出希尔伯特–施密特重叠平均值，是否可由选取不同计算基输入的有限优化得到。冻结题面保留了所有允许维数和族大小下的这一优化命题。",
+      "statement": "设 $n,d,k$ 为自然数且 $2\\le k\\le n$。任取密度矩阵 $\\sigma_1,\\ldots,\\sigma_n\\in M_d(\\mathbb{C})$，以及 $\\mathbb{C}^n$ 中的正交归一向量组 $u_1,\\ldots,u_k$。由 $\\sigma_i$ 指定的经典–量子信道将纯态输入 $u_r$ 映为\n\n$$\n\\tau_r = \\sum_{i=1}^{n} |u_{r,i}|^2\\,\\sigma_i.\n$$\n\n记 $\\mathcal{I}_{n,k}$ 为由 $[n]=\\{1,\\ldots,n\\}$ 中两两互异的下标组成的有序 $k$ 元组集合。下列不等式是否恒成立？\n\n$$\n\\frac{1}{k(k-1)}\\sum_{r\\ne s}\\operatorname{Tr}(\\tau_r\\tau_s)\n\\;\\ge\\;\n\\min_{(i_1,\\ldots,i_k)\\in\\mathcal{I}_{n,k}}\n\\frac{1}{k(k-1)}\\sum_{r\\ne s}\\operatorname{Tr}(\\sigma_{i_r}\\sigma_{i_s}).\n$$\n\n两边的求和都遍历 $[k]$ 中满足 $r\\ne s$ 的有序对。取达到右侧最小值的下标元组，并令输入为对应的计算基向量 $u_r=e_{i_r}$，即可达到该值。",
+      "title": "正交经典–量子输入的最小输出重叠（Hutton–Mehta–Vukovic 猜想 1.5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-032741-19E1-HuttonMehtaVukovicCQOverlapMinimum",
+  "review_scope": {
+    "boundary_cases": "The assumptions 2 ≤ k make k(k−1) positive, while k ≤ n makes the injective-index subtype nonempty. Ordered pairs with r = s contribute zero exactly as the source excludes the diagonal.",
+    "correspondence": {
+      "conclusion": "The Lean conclusion states minDistinctOverlap σ k ≤ averageOutputOverlap σ u. This is the same lower-bound direction as the paper inequality with the two sides written in the opposite order.",
+      "correspondence": "Fin-indexed functions are the zero-based formal counterpart of the paper indices. Injective maps Fin k to Fin n represent ordered k-tuples of distinct indices, and the iInf equals the finite minimum under k ≤ n.",
+      "definitions": "Lean IsDensity encodes positive semidefiniteness and trace one. channelOutput uses Complex.normSq coefficients, and the overlap definitions use matrix multiplication followed by the real part of the trace.",
+      "hypotheses": "The Lean proposition quantifies n, d, k, the state family, and every orthonormal input family. It assumes 2 ≤ k and k ≤ n, with the Gram equation enforcing unit length and pairwise orthogonality.",
+      "reviewer": "site-review-RfTgtjcvZ4m_BSGiXmXh-dsLCw2JlxzK56yYcgsc5I0",
+      "scope": "The target formalizes the full conjecture for finite natural dimensions and all density matrices and orthonormal families covered by the source. The explicit lower bound k ≥ 2 makes the displayed normalization defined.",
+      "source_statement": "The paper defines arbitrary quantum states σ₁ through σₙ and k pairwise orthogonal pure inputs in Cⁿ, then compares the ordered off-diagonal output overlap average with the distinct-index minimum."
+    },
+    "dependencies": "The fixed TrureTuring theorem result has the same claim after unfolding its IsDensity definition. Solution.lean imports the frozen Target and the pinned module at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 and applies the result directly.",
+    "domains": "The source matrices are d by d complex density matrices and the inputs are vectors in Cⁿ. Lean uses Matrix (Fin d) (Fin d) ℂ, Fin-indexed coefficient functions, and the same complex scalar field.",
+    "nonvacuity": "For every k ≤ n, an injective map Fin k to Fin n exists, so the infimum indexing type is inhabited. Density matrices and orthonormal families are permitted universally, including the computational-basis witness described in the frozen text.",
+    "preparer": "site-publication-5f81a7e5f5f9706e0168b5d90cbd8a124a36c761",
+    "reviewer": "site-review-RfTgtjcvZ4m_BSGiXmXh-dsLCw2JlxzK56yYcgsc5I0",
+    "source_sha256": "d298beafd5842fb05595a00f9367dcb4ae89f800c9adcbf66e10603f1b9c6b67",
+    "target_digest": "98e43df83db41494136385c13d8f582b66771685c7736d331b8769efa7ad838e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kiera Hutton",
+      "Arthur Mehta",
+      "Andrej Vukovic"
+    ],
+    "locator": "§1, Conjecture 1.5, printed p. 3 and PDF p. 3.",
+    "path": "README.md",
+    "prior_credit": "Hutton, Mehta, and Vukovic proved the two-input lower bound in Theorem 1.4, Eq. (3a), as the orthogonal case of Theorem 3.3. They posed the general lower bound in Conjecture 1.5. The cited TrureTuring declaration proves that bound for all admissible dimensions, density matrices, and orthonormal families.",
+    "revision": "5f81a7e5f5f9706e0168b5d90cbd8a124a36c761",
+    "sha256": "d298beafd5842fb05595a00f9367dcb4ae89f800c9adcbf66e10603f1b9c6b67"
+  },
+  "source_digest": "d298beafd5842fb05595a00f9367dcb4ae89f800c9adcbf66e10603f1b9c6b67",
+  "sources": {
+    "README.md": {
+      "sha256": "d298beafd5842fb05595a00f9367dcb4ae89f800c9adcbf66e10603f1b9c6b67"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix ComplexOrder\n\ndef HuttonMehtaVukovicCQOverlap.IsDensity {d : ℕ} (σ : Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  σ.PosSemidef ∧ σ.trace = 1\n\nnoncomputable def HuttonMehtaVukovicCQOverlap.channelOutput {n d : ℕ}\n    (σ : Fin n → Matrix (Fin d) (Fin d) ℂ) (u : Fin n → ℂ) : Matrix (Fin d) (Fin d) ℂ :=\n  ∑ i, ((Complex.normSq (u i) : ℝ) : ℂ) • σ i\n\ndef HuttonMehtaVukovicCQOverlap.IsOrthonormalFamily {n k : ℕ} (u : Fin k → Fin n → ℂ) : Prop :=\n  ∀ r s, ∑ i, star (u r i) * u s i = if r = s then 1 else 0\n\nnoncomputable def HuttonMehtaVukovicCQOverlap.averageOutputOverlap {n d k : ℕ}\n    (σ : Fin n → Matrix (Fin d) (Fin d) ℂ) (u : Fin k → Fin n → ℂ) : ℝ :=\n  (1 / ((k : ℝ) * ((k : ℝ) - 1))) *\n    ∑ r : Fin k, ∑ s : Fin k, if r = s then 0 else\n      ((HuttonMehtaVukovicCQOverlap.channelOutput σ (u r)) *\n        (HuttonMehtaVukovicCQOverlap.channelOutput σ (u s))).trace.re\n\nnoncomputable def HuttonMehtaVukovicCQOverlap.minDistinctOverlap {n d : ℕ}\n    (σ : Fin n → Matrix (Fin d) (Fin d) ℂ) (k : ℕ) : ℝ :=\n  ⨅ ι : {ι : Fin k → Fin n // Function.Injective ι},\n    (1 / ((k : ℝ) * ((k : ℝ) - 1))) *\n      ∑ r : Fin k, ∑ s : Fin k, if r = s then 0 else (σ (ι.1 r) * σ (ι.1 s)).trace.re\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n d k : ℕ) (σ : Fin n → Matrix (Fin d) (Fin d) ℂ),\n    (∀ i, HuttonMehtaVukovicCQOverlap.IsDensity (σ i)) → 2 ≤ k → k ≤ n →\n      ∀ u : Fin k → Fin n → ℂ,\n        HuttonMehtaVukovicCQOverlap.IsOrthonormalFamily u →\n          HuttonMehtaVukovicCQOverlap.minDistinctOverlap σ k ≤\n            HuttonMehtaVukovicCQOverlap.averageOutputOverlap σ u\n",
+    "state": "preparing",
+    "target_digest": "98e43df83db41494136385c13d8f582b66771685c7736d331b8769efa7ad838e"
+  },
+  "target_id": "proposition"
+}
