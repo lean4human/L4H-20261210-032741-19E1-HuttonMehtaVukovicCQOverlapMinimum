@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-032741-19E1-HuttonMehtaVukovicCQOverlapMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n,d,k$ be natural numbers with $2\\le k\\le n$. Take any density matrices $\\sigma_1,\\ldots,\\sigma_n\\in M_d(\\mathbb{C})$ and any orthonormal family $u_1,\\ldots,u_k\\in\\mathbb{C}^n$. The classical–quantum channel specified by the $\\sigma_i$ sends the pure input $u_r$ to\n\n$$\n\\tau_r = \\sum_{i=1}^{n} |u_{r,i}|^2\\,\\sigma_i.\n$$\n\nLet $\\mathcal{I}_{n,k}$ be the set of ordered $k$-tuples of pairwise distinct indices in $[n]=\\{1,\\ldots,n\\}$. Is the following inequality always true?\n\n$$\n\\frac{1}{k(k-1)}\\sum_{r\\ne s}\\operatorname{Tr}(\\tau_r\\tau_s)\n\\;\\ge\\;\n\\min_{(i_1,\\ldots,i_k)\\in\\mathcal{I}_{n,k}}\n\\frac{1}{k(k-1)}\\sum_{r\\ne s}\\operatorname{Tr}(\\sigma_{i_r}\\sigma_{i_s}).\n$$\n\nEach sum over $r\\ne s$ runs over ordered pairs in $[k]$. The value on the right is attained by taking the computational basis vectors $u_r=e_{i_r}$ from a minimizing tuple.",
+          "title": "Hutton–Mehta–Vukovic Conjecture 1.5 on minimum output overlap for orthogonal C–Q inputs",
+          "value": "The conjecture would reduce minimization of the mean Hilbert–Schmidt overlap over all orthonormal inputs to choosing $k$ distinct computational basis inputs."
+        },
+        "zh": {
+          "statement": "设 $n,d,k$ 为自然数且 $2\\le k\\le n$。任取密度矩阵 $\\sigma_1,\\ldots,\\sigma_n\\in M_d(\\mathbb{C})$，以及 $\\mathbb{C}^n$ 中的正交归一向量组 $u_1,\\ldots,u_k$。由 $\\sigma_i$ 指定的经典–量子信道将纯态输入 $u_r$ 映为\n\n$$\n\\tau_r = \\sum_{i=1}^{n} |u_{r,i}|^2\\,\\sigma_i.\n$$\n\n记 $\\mathcal{I}_{n,k}$ 为由 $[n]=\\{1,\\ldots,n\\}$ 中两两互异的下标组成的有序 $k$ 元组集合。下列不等式是否恒成立？\n\n$$\n\\frac{1}{k(k-1)}\\sum_{r\\ne s}\\operatorname{Tr}(\\tau_r\\tau_s)\n\\;\\ge\\;\n\\min_{(i_1,\\ldots,i_k)\\in\\mathcal{I}_{n,k}}\n\\frac{1}{k(k-1)}\\sum_{r\\ne s}\\operatorname{Tr}(\\sigma_{i_r}\\sigma_{i_s}).\n$$\n\n两边的求和都遍历 $[k]$ 中满足 $r\\ne s$ 的有序对。取达到右侧最小值的下标元组，并令输入为对应的计算基向量 $u_r=e_{i_r}$，即可达到该值。",
+          "title": "正交经典–量子输入的最小输出重叠（Hutton–Mehta–Vukovic 猜想 1.5）",
+          "value": "这一猜想将所有正交归一输入上的平均希尔伯特–施密特重叠最小化，化为选取 $k$ 个不同计算基输入的有限优化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kiera Hutton",
+          "Arthur Mehta",
+          "Andrej Vukovic"
+        ],
+        "locator": "§1, Conjecture 1.5, printed p. 3 and PDF p. 3.",
+        "path": "README.md",
+        "prior_credit": "Hutton, Mehta, and Vukovic proved the two-input lower bound in Theorem 1.4, Eq. (3a), as the orthogonal case of Theorem 3.3. They posed the general lower bound in Conjecture 1.5. The cited TrureTuring declaration proves that bound for all admissible dimensions, density matrices, and orthonormal families.",
+        "revision": "5f81a7e5f5f9706e0168b5d90cbd8a124a36c761",
+        "sha256": "d298beafd5842fb05595a00f9367dcb4ae89f800c9adcbf66e10603f1b9c6b67"
+      },
+      "state": "preparing",
+      "target_digest": "98e43df83db41494136385c13d8f582b66771685c7736d331b8769efa7ad838e"
+    }
+  }
 }
