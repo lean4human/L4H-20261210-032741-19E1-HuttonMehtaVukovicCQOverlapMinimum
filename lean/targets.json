@@ -24,6 +24,30 @@
           "value": "这一猜想将所有正交归一输入上的平均希尔伯特–施密特重叠最小化，化为选取 $k$ 个不同计算基输入的有限优化。"
         }
       },
+      "review": {
+        "boundary_cases": "The assumptions 2 ≤ k make k(k−1) positive, while k ≤ n makes the injective-index subtype nonempty. Ordered pairs with r = s contribute zero exactly as the source excludes the diagonal.",
+        "correspondence": {
+          "conclusion": "The Lean conclusion states minDistinctOverlap σ k ≤ averageOutputOverlap σ u. This is the same lower-bound direction as the paper inequality with the two sides written in the opposite order.",
+          "correspondence": "Fin-indexed functions are the zero-based formal counterpart of the paper indices. Injective maps Fin k to Fin n represent ordered k-tuples of distinct indices, and the iInf equals the finite minimum under k ≤ n.",
+          "definitions": "Lean IsDensity encodes positive semidefiniteness and trace one. channelOutput uses Complex.normSq coefficients, and the overlap definitions use matrix multiplication followed by the real part of the trace.",
+          "hypotheses": "The Lean proposition quantifies n, d, k, the state family, and every orthonormal input family. It assumes 2 ≤ k and k ≤ n, with the Gram equation enforcing unit length and pairwise orthogonality.",
+          "reviewer": "site-review-RfTgtjcvZ4m_BSGiXmXh-dsLCw2JlxzK56yYcgsc5I0",
+          "scope": "The target formalizes the full conjecture for finite natural dimensions and all density matrices and orthonormal families covered by the source. The explicit lower bound k ≥ 2 makes the displayed normalization defined.",
+          "source_statement": "The paper defines arbitrary quantum states σ₁ through σₙ and k pairwise orthogonal pure inputs in Cⁿ, then compares the ordered off-diagonal output overlap average with the distinct-index minimum."
+        },
+        "dependencies": "The fixed TrureTuring theorem result has the same claim after unfolding its IsDensity definition. Solution.lean imports the frozen Target and the pinned module at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 and applies the result directly.",
+        "domains": "The source matrices are d by d complex density matrices and the inputs are vectors in Cⁿ. Lean uses Matrix (Fin d) (Fin d) ℂ, Fin-indexed coefficient functions, and the same complex scalar field.",
+        "evidence": {
+          "audit_sha256": "379c42a46bae8da72431332234c2178a5e33bbfef2cd135930f1568c5a1a828b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2da134b5ea485b8ea9a9e1e18a423eb34f84ca6a83f63cf609f4e3f166ab05ba"
+        },
+        "nonvacuity": "For every k ≤ n, an injective map Fin k to Fin n exists, so the infimum indexing type is inhabited. Density matrices and orthonormal families are permitted universally, including the computational-basis witness described in the frozen text.",
+        "preparer": "site-publication-5f81a7e5f5f9706e0168b5d90cbd8a124a36c761",
+        "reviewer": "site-review-RfTgtjcvZ4m_BSGiXmXh-dsLCw2JlxzK56yYcgsc5I0",
+        "source_sha256": "d298beafd5842fb05595a00f9367dcb4ae89f800c9adcbf66e10603f1b9c6b67",
+        "target_digest": "98e43df83db41494136385c13d8f582b66771685c7736d331b8769efa7ad838e"
+      },
       "source": {
         "authors": [
           "Kiera Hutton",
@@ -36,7 +60,7 @@
         "revision": "5f81a7e5f5f9706e0168b5d90cbd8a124a36c761",
         "sha256": "d298beafd5842fb05595a00f9367dcb4ae89f800c9adcbf66e10603f1b9c6b67"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "98e43df83db41494136385c13d8f582b66771685c7736d331b8769efa7ad838e"
     }
   }
